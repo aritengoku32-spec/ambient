@@ -11,11 +11,6 @@ where py > nul 2>&1 && (set PY=py) || (set PY=python)
   echo 初回のみ：必要な部品をインストールします...
   %PY% -m pip install --quiet pillow pillow-heif
 )
-:loop
-if "%~1"=="" goto end
-echo 作成中: %~1
-%PY% "%~dp0photo_index.py" "%~1"
-shift
-goto loop
+%PY% "%~dp0photo_index.py" %*
 :end
 pause
